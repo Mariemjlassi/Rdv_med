@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Documentation — VitalHealth</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #fff;
+            padding: 0;
+        }
+
+        /* ── Page wrapper ── */
+        .page {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 60px 64px 80px;
+        }
+
+        /* ── Cover ── */
+        .cover {
+            border-bottom: 3px solid #0891B2;
+            padding-bottom: 36px;
+            margin-bottom: 48px;
+        }
+        .cover-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #0891B2;
+            border: 1px solid #0891B2;
+            padding: 3px 10px;
+            border-radius: 3px;
+            margin-bottom: 18px;
+        }
+        .cover h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #0a0a0a;
+            letter-spacing: -.5px;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+        .cover-sub {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 28px;
+        }
+        .cover-meta {
+            display: flex;
+            gap: 32px;
+            font-size: 12px;
+            color: #888;
+        }
+        .cover-meta span strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* ── Section ── */
+        .section {
+            margin-bottom: 44px;
+        }
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #0891B2;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        /* ── Typography ── */
+        h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+            letter-spacing: -.2px;
+        }
+        h3 {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 18px 0 8px;
+        }
+        p {
+            color: #3a3a3a;
+            margin-bottom: 10px;
+        }
+
+        /* ── Table ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin: 12px 0 6px;
+        }
+        thead th {
+            background: #0891B2;
+            color: #fff;
+            font-weight: 600;
+            font-size: 11px;
+            letter-spacing: .04em;
+            text-align: left;
+            padding: 9px 14px;
+        }
+        tbody td {
+            padding: 9px 14px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #333;
+            vertical-align: top;
+        }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:nth-child(even) td { background: #fafafa; }
+
+        /* ── Code / badge ── */
+        code {
+            font-family: 'Cascadia Code', 'Consolas', monospace;
+            font-size: 12px;
+            background: #f4f6f8;
+            border: 1px solid #e2e8f0;
+            color: #0369a1;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
+        /* ── Info block ── */
+        .info-block {
+            background: #f0f8fc;
+            border-left: 3px solid #0891B2;
+            padding: 14px 18px;
+            border-radius: 0 6px 6px 0;
+            margin: 14px 0;
+            font-size: 13px;
+            color: #1e3a4a;
+        }
+
+        /* ── Columns ── */
+        .cols-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 12px 0;
+        }
+        .card {
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 16px 18px;
+        }
+        .card-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0891B2;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-bottom: 8px;
+        }
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .card ul li {
+            font-size: 12.5px;
+            color: #444;
+            padding: 3px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .card ul li:last-child { border-bottom: none; }
+        .card ul li::before {
+            content: "—";
+            color: #0891B2;
+            margin-right: 8px;
+            font-weight: 700;
+        }
+
+        /* ── Score scale ── */
+        .scale {
+            display: flex;
+            gap: 6px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        .scale-item {
+            flex: 1;
+            min-width: 100px;
+            border: 1px solid #e5e7eb;
+            border-radius: 5px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .scale-item .score {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0891B2;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .scale-item .label {
+            font-size: 10px;
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        /* ── Footer ── */
+        .doc-footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        /* ── Print ── */
+        @media print {
+            body { padding: 0; }
+            .page { padding: 40px 48px; max-width: 100%; }
+            .no-print { display: none; }
+        }
+
+        /* ── Print button ── */
+        .print-btn {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: #0891B2;
+            color: #fff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 2px 10px rgba(8,145,178,.3);
+        }
+        .print-btn:hover { background: #0e7490; }
+    </style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">Imprimer / PDF</button>
+
+<div class="page">
+
+    <!-- Cover -->
+    <div class="cover">
+        <div class="cover-tag">Documentation technique</div>
+        <h1>VitalHealth<br>Gestion de rendez-vous médicaux</h1>
+        <p class="cover-sub">Plateforme web Laravel — Projet de fin de module</p>
+        <div class="cover-meta">
+            <span><strong>Framework</strong> Laravel 12</span>
+            <span><strong>Base de donnees</strong> PostgreSQL</span>
+            <span><strong>Annee</strong> 2024 / 2025</span>
+        </div>
+    </div>
+
+    <!-- 1. Presentation -->
+    <div class="section">
+        <div class="section-title">01 — Presentation du projet</div>
+        <p>
+            VitalHealth est une application web de gestion de rendez-vous medicaux destinee
+            a trois types d'utilisateurs : les patients, les medecins et les administrateurs.
+            Chaque role dispose d'un espace dedie avec des fonctionnalites adaptees a ses besoins.
+        </p>
+        <div class="info-block">
+            L'application integre deux modules d'intelligence artificielle : un systeme de triage
+            medical par analyse du motif de consultation, et un algorithme de prediction de presence
+            des patients base sur des criteres comportementaux et temporels.
+        </div>
+    </div>
+
+    <!-- 2. Stack technique -->
+    <div class="section">
+        <div class="section-title">02 — Stack technique</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Composant</th>
+                    <th>Technologie</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Backend</td>
+                    <td><code>Laravel 12</code></td>
+                    <td>Framework MVC, routing, middleware, Eloquent ORM</td>
+                </tr>
+                <tr>
+                    <td>Base de donnees</td>
+                    <td><code>PostgreSQL</code></td>
+                    <td>Persistance des donnees, relations entre entites</td>
+                </tr>
+                <tr>
+                    <td>Frontend</td>
+                    <td><code>Blade + Tailwind CSS</code></td>
+                    <td>Vues serveur, composants reutilisables</td>
+                </tr>
+                <tr>
+                    <td>Interactivite</td>
+                    <td><code>Alpine.js</code></td>
+                    <td>Comportements UI legers sans framework JS</td>
+                </tr>
+                <tr>
+                    <td>Icones</td>
+                    <td><code>Bootstrap Icons 1.11</code></td>
+                    <td>Pictogrammes medicaux et d'interface</td>
+                </tr>
+                <tr>
+                    <td>Export PDF</td>
+                    <td><code>barryvdh/laravel-dompdf</code></td>
+                    <td>Generation du planning journalier en PDF</td>
+                </tr>
+                <tr>
+                    <td>Authentification</td>
+                    <td><code>Laravel Breeze</code></td>
+                    <td>Inscription, connexion, gestion de session</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 3. Roles -->
+    <div class="section">
+        <div class="section-title">03 — Roles et acces</div>
+        <p>Le systeme de roles est applique via un middleware personnalise <code>CheckRole</code>
+        attache aux groupes de routes.</p>
+
+        <div class="cols-2">
+            <div class="card">
+                <div class="card-title">Patient</div>
+                <ul>
+                    <li>Prise de rendez-vous en ligne</li>
+                    <li>Choix du medecin et du creneau</li>
+                    <li>Saisie du motif de consultation</li>
+                    <li>Suivi et annulation des RDV</li>
+                    <li>Navbar horizontale dediee</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-title">Medecin</div>
+                <ul>
+                    <li>Planning mensuel interactif</li>
+                    <li>Scores d'urgence IA par RDV</li>
+                    <li>Indicateur de presence predit</li>
+                    <li>Validation (terminer) un RDV</li>
+                    <li>Export PDF du planning journalier</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-title">Administrateur</div>
+                <ul>
+                    <li>Tableau de bord avec KPIs</li>
+                    <li>Creation et gestion des medecins</li>
+                    <li>Gestion des comptes patients</li>
+                    <li>Vue globale de tous les RDV</li>
+                    <li>Sidebar de navigation avancee</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-title">Acces communs</div>
+                <ul>
+                    <li>Authentification securisee (CSRF)</li>
+                    <li>Mots de passe hashe (bcrypt)</li>
+                    <li>Redirection par role a la connexion</li>
+                    <li>Modification du profil personnel</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Architecture -->
+    <div class="section">
+        <div class="section-title">04 — Architecture MVC</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Couche</th>
+                    <th>Fichiers principaux</th>
+                    <th>Responsabilite</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Routes</td>
+                    <td><code>routes/web.php</code></td>
+                    <td>Definition des URLs et groupes par role</td>
+                </tr>
+                <tr>
+                    <td>Controleurs</td>
+                    <td><code>RendezVousController</code>, <code>MedecinController</code>, <code>AdminController</code></td>
+                    <td>Logique metier, interaction avec les modeles</td>
+                </tr>
+                <tr>
+                    <td>Modeles</td>
+                    <td><code>User</code>, <code>RendezVous</code>, <code>Medecin</code>, <code>Patient</code></td>
+                    <td>Eloquent ORM, relations, accesseurs</td>
+                </tr>
+                <tr>
+                    <td>Vues</td>
+                    <td><code>resources/views/</code></td>
+                    <td>Templates Blade par espace (medecin, admin, patient)</td>
+                </tr>
+                <tr>
+                    <td>Services IA</td>
+                    <td><code>MedicalAIService</code>, <code>AttendanceAI</code></td>
+                    <td>Modules d'analyse metier isoles et reutilisables</td>
+                </tr>
+                <tr>
+                    <td>Middleware</td>
+                    <td><code>CheckRole</code></td>
+                    <td>Controle d'acces par role sur les routes protegees</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 5. IA -->
+    <div class="section">
+        <div class="section-title">05 — Modules d'intelligence artificielle</div>
+
+        <h3>Module 1 — Triage medical (MedicalAIService)</h3>
+        <p>
+            Analyse le motif de consultation saisi par le patient et retourne un score d'urgence
+            de 1 a 5. Le service fonctionne en deux modes : appel reel a l'API OpenAI (GPT-4o-mini)
+            si une cle est configuree, ou fallback local par detection de mots-cles.
+        </p>
+
+        <div class="scale">
+            <div class="scale-item">
+                <div class="score">5</div>
+                <div class="label">Urgence vitale</div>
+            </div>
+            <div class="scale-item">
+                <div class="score">4</div>
+                <div class="label">Urgence haute</div>
+            </div>
+            <div class="scale-item">
+                <div class="score">3</div>
+                <div class="label">Urgence moderee</div>
+            </div>
+            <div class="scale-item">
+                <div class="score">2</div>
+                <div class="label">Consultation standard</div>
+            </div>
+            <div class="scale-item">
+                <div class="score">1</div>
+                <div class="label">Suivi / Routine</div>
+            </div>
+        </div>
+
+        <h3>Module 2 — Prediction de presence (AttendanceAI)</h3>
+        <p>
+            Calcule la probabilite (0 a 100 %) qu'un patient se presente a son rendez-vous.
+            L'algorithme part d'un score de base de 72 et applique des ajustements selon cinq criteres independants.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Critere</th>
+                    <th>Logique</th>
+                    <th>Impact max</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Delai avant le RDV</td>
+                    <td>Plus c'est proche, plus l'engagement est fort</td>
+                    <td>+18 / -15</td>
+                </tr>
+                <tr>
+                    <td>Jour de la semaine</td>
+                    <td>Lundi et vendredi : plus d'absences statistiquement</td>
+                    <td>+3 / -18</td>
+                </tr>
+                <tr>
+                    <td>Heure du creneau</td>
+                    <td>Zone optimale 10h-12h ; apres 17h : risque eleve</td>
+                    <td>+8 / -15</td>
+                </tr>
+                <tr>
+                    <td>Contenu du motif</td>
+                    <td>Urgence = presence quasi certaine ; routine = deprioritisable</td>
+                    <td>+20 / -7</td>
+                </tr>
+                <tr>
+                    <td>Historique du patient</td>
+                    <td>Taux d'annulation passe comme predicteur comportemental</td>
+                    <td>+6 / -18</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info-block">
+            Les deux services sont de type "rule-based AI", privilegiee en contexte medical pour sa
+            transparence et son auditabilite. L'architecture permet une migration vers du Machine Learning
+            sans modifier les interfaces appelantes.
+        </div>
+    </div>
+
+    <!-- 6. Base de donnees -->
+    <div class="section">
+        <div class="section-title">06 — Modele de donnees</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Table</th>
+                    <th>Champs cles</th>
+                    <th>Relations</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>users</code></td>
+                    <td>name, email, password, role</td>
+                    <td>hasOne Medecin / hasOne Patient</td>
+                </tr>
+                <tr>
+                    <td><code>medecins</code></td>
+                    <td>prenom, nom, specialite, telephone, user_id</td>
+                    <td>belongsTo User, hasMany RendezVous</td>
+                </tr>
+                <tr>
+                    <td><code>patients</code></td>
+                    <td>prenom, nom, telephone, user_id</td>
+                    <td>belongsTo User, hasMany RendezVous</td>
+                </tr>
+                <tr>
+                    <td><code>rendez_vous</code></td>
+                    <td>date, heure, motif, statut, urgence_score, presence_probability</td>
+                    <td>belongsTo Medecin, belongsTo Patient</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 7. Installation -->
+    <div class="section">
+        <div class="section-title">07 — Installation et lancement</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Etape</th>
+                    <th>Commande</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Dependances PHP</td>
+                    <td><code>composer install</code></td>
+                </tr>
+                <tr>
+                    <td>Configuration</td>
+                    <td>Copier <code>.env.example</code> en <code>.env</code>, renseigner DB_*</td>
+                </tr>
+                <tr>
+                    <td>Cle applicative</td>
+                    <td><code>php artisan key:generate</code></td>
+                </tr>
+                <tr>
+                    <td>Base de donnees</td>
+                    <td><code>php artisan migrate --seed</code></td>
+                </tr>
+                <tr>
+                    <td>Donnees de demo</td>
+                    <td><code>php artisan db:seed --class=IADemoSeeder</code></td>
+                </tr>
+                <tr>
+                    <td>Lancement</td>
+                    <td><code>php artisan serve</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Comptes de demonstration</h3>
+        <table>
+            <thead>
+                <tr><th>Role</th><th>Email</th><th>Mot de passe</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Administrateur</td><td><code>admin@rdv-medical.fr</code></td><td><code>Admin@1234</code></td></tr>
+                <tr><td>Medecin</td><td><code>dupont@rdv-medical.fr</code></td><td><code>Medecin@1234</code></td></tr>
+                <tr><td>Patient</td><td colspan="2">Creer via la page d'inscription</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Footer -->
+    <div class="doc-footer">
+        <span>VitalHealth — Documentation technique</span>
+        <span>Laravel 12 · PostgreSQL · 2024-2025</span>
+    </div>
+
+</div>
+
+</body>
+</html>
